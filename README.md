@@ -126,10 +126,7 @@ onde `ρ` é densidade e `a` é velocidade do som. O estado atmosférico é reca
 
 O coeficiente de sustentação varia linearmente com ângulo de ataque $\alpha$:
 
-$$
-C_L^{raw}=C_{L0}+C_{L\alpha}\alpha,
-\qquad C_L=\operatorname{clip}(C_L^{raw},-C_{Lmax},C_{Lmax}).
-$$
+$$C_L^{\text{raw}} = C_{L0} + C_{L\alpha}\alpha, \qquad C_L = \max\left(-C_{L\max},\ \min\left(C_L^{\text{raw}},\ C_{L\max}\right)\right)$$
 
 Quando `|CLraw| > CLmax`, o relatório marca estol. O arrasto usa uma polar parabólica:
 

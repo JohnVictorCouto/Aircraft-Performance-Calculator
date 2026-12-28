@@ -1,0 +1,79 @@
+=== Aircraft, Atmosphere, Aerodynamics and Engine Inputs (SI) ===
+Fuel Tank Capacity: 3.785411784 m^3
+Fuel Density: 800.000 kg/m^3
+Initial Fuel Fraction: 0.9000
+Initial Fuel Mass: 2725.496 kg
+True Air Speed for Range Estimate: 77.166667 m/s
+Mass Components (used for total mass and CG):
+  aircraft_empty: mass = 5000.000 kg; arm = 0.500000 m; weight = 49033.250 N; moment = 24516.625 N*m
+  payload: mass = 2267.962 kg; arm = 1.200000 m; weight = 22241.108 N; moment = 26689.330 N*m
+  fuel: mass = 2725.496 kg; arm = 0.300000 m; weight = 26727.990 N; moment = 8018.397 N*m
+Empty Aircraft Mass: 5000.000 kg
+Gravity: 9.806650 m/s^2
+Wing Area: 20.000 m^2
+CL at Zero Angle: 0.20000
+CL Slope: 5.50000 1/rad
+Maximum Absolute CL: 1.40000
+Zero-Lift Drag Coefficient: 0.02500
+Induced Drag Factor: 0.04500
+Maximum Sea-Level Thrust: 60000.000 N
+Specific Fuel Consumption: 1.8e-05 kg/(N*s)
+Throttle: 0.1500
+Angle of Attack: 0.110000 rad
+Initial Altitude: 0.000 m
+Initial Velocity: 100.000 m/s
+Initial Flight Path Angle: 0.000000 rad
+Simulation Duration: 120.000 s
+Integration Time Step: 0.500 s
+
+=== Initial Conditions ===
+Atmospheric Temperature: 288.150 K
+Atmospheric Pressure: 101325.000 Pa
+Atmospheric Density: 1.225000 kg/m^3
+Speed of Sound: 340.294 m/s
+Dynamic Pressure: 6125.000 Pa
+Lift Coefficient at Initial Angle: 0.80500
+Drag Coefficient at Initial Angle: 0.05416
+Initial Lift: 98612.501 N
+Initial Drag: 6634.738 N
+Initial Stall Flag: FALSE
+Initial Engine Thrust: 8100.000 N
+Initial Fuel Flow: 0.145800 kg/s
+Initial Total Mass: 9993.458 kg
+Initial Total Weight: 98002.348 N
+Initial Center of Gravity: 0.604316 m
+
+=== Range and Endurance Estimates ===
+Endurance at Initial Conditions: 18230.867 s
+Range at Constant True Air Speed: 1406815.273 m
+Range with 15.0% Fuel Reserve: 1195792.982 m
+
+=== RK4 Time-Domain Flight Simulation ===
+Elapsed Time: 120.000 s
+Final Velocity: 99.926370 m/s
+Final Altitude: 179.316868 m
+Final Flight Path Angle: 0.014138 rad
+Horizontal Distance: 12013.249094 m
+Fuel Burned: 17.390096 kg
+Fuel Remaining: 2708.106388 kg
+Mass Change: 17.390096 kg
+CG Change: 0.000530477 m
+Stall Occurred: FALSE
+
+=== Mission Performance ===
+Initial Estimated Climb Rate: 1.495130 m/s
+Target Altitude: 100.000 m
+Time to Target Altitude: 66.436 s
+Service Ceiling Search Limit: 30000.000 m
+Service Ceiling (0.500 m/s climb criterion): 25598.202 m
+Turn Bank Angle: 0.523599 rad
+Turn Load Factor: 1.154701
+Turn Required CL: 0.923783
+Turn Stall Likely: FALSE
+Turn Rate: 0.056619 rad/s
+Turn Radius: 1766.200 m
+Descent Angle: -0.052360 rad
+Descent Simulation Duration: 30.000 s
+Descent Horizontal Distance: 2959.203 m
+Descent Altitude Change: -189.090 m
+Descent Final Velocity: 99.142 m/s

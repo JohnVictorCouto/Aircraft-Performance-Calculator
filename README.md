@@ -69,28 +69,28 @@ O construtor e os setters rejeitam valores não finitos, massas/capacidades inv�
 
 A massa inicial de combustível é determinada pelo volume, densidade e fração abastecida:
 
-\[
+$$
 m_{f,0}=V_{tank}\rho_f f_0.
-\]
+$$
 
 No exemplo, `3.785411784 × 800 × 0.9 = 2725.496 kg`. O consumo reduz a massa durante a simulação:
 
-\[
+$$
 \dot m_f=-\dot m_{comb}.
-\]
+$$
 
 O valor é limitado entre zero e a massa inicial. Sem combustível, o motor deixa de produzir empuxo. A massa e o peso total são:
 
-\[
+$$
 m(t)=m_{vazio}+m_{carga}+m_f(t)+\sum_j m_j,
 \qquad W(t)=m(t)g.
-\]
+$$
 
 Como o combustível tem um braço próprio, o CG também varia:
 
-\[
+$$
 x_{CG}(t)=\frac{\sum_i m_i(t)x_i}{\sum_i m_i(t)}.
-\]
+$$
 
 O relatório mostra combustível queimado/restante e massa/CG iniciais e finais.
 
@@ -98,27 +98,27 @@ O relatório mostra combustível queimado/restante e massa/CG iniciais e finais.
 
 Usa-se uma atmosfera por camadas, limitada ao intervalo −500 m a 32 km. Na troposfera, até 11 km:
 
-\[
+$$
 T(h)=T_0+Lh,
 \quad T_0=288.15\ \text{K},\quad L=-0.0065\ \text{K/m},
-\]
+$$
 
-\[
+$$
 p(h)=p_0\left(\frac{T(h)}{T_0}\right)^{-g/(LR)},
 \quad p_0=101325\ \text{Pa},\quad R=287.05287\ \text{J/(kg·K)}.
-\]
+$$
 
 De 11 km a 20 km a temperatura é constante e:
 
-\[
+$$
 p(h)=p_{11}\exp\left(-\frac{g(h-11000)}{RT_{11}}\right).
-\]
+$$
 
 De 20 km a 32 km, o gradiente volta a ser linear, com `+0.001 K/m`. Em todas as camadas:
 
-\[
+$$
 \rho=\frac{p}{RT},\qquad a=\sqrt{1.4RT},
-\]
+$$
 
 onde `ρ` é densidade e `a` é velocidade do som. O estado atmosférico é recalculado pela altitude atual.
 
@@ -126,22 +126,22 @@ onde `ρ` é densidade e `a` é velocidade do som. O estado atmosférico é reca
 
 O coeficiente de sustentação varia linearmente com ângulo de ataque `α`:
 
-\[
+$$
 C_L^{raw}=C_{L0}+C_{L\alpha}\alpha,
 \qquad C_L=\operatorname{clip}(C_L^{raw},-C_{Lmax},C_{Lmax}).
-\]
+$$
 
 Quando `|CLraw| > CLmax`, o relatório marca estol. O arrasto usa uma polar parabólica:
 
-\[
+$$
 C_D=C_{D0}+kC_L^2.
-\]
+$$
 
 Com pressão dinâmica `q=½ρV²`, as forças são:
 
-\[
+$$
 L=qSC_L,\qquad D=qSC_D.
-\]
+$$
 
 Assim, as forças mudam com densidade e velocidade. Os coeficientes não variam com Mach, Reynolds, configuração ou tempo.
 
@@ -149,16 +149,16 @@ Assim, as forças mudam com densidade e velocidade. Os coeficientes não variam 
 
 O empuxo é aproximado por:
 
-\[
+$$
 T=T_{SL}\delta\left(\frac{\rho}{\rho_{SL}}\right)^{0.7}
 \max\left(0.4,1-\frac{V}{1000}\right),
-\]
+$$
 
 onde `δ` é o acelerador. A vazão mássica de combustível é:
 
-\[
+$$
 \dot m_{comb}=c_TT,
-\]
+$$
 
 com `cT` em kg/(N·s). Este modelo genérico não é um mapa calibrado de motor real.
 
@@ -166,17 +166,17 @@ com `cT` em kg/(N·s). Este modelo genérico não é um mapa calibrado de motor 
 
 A aeronave é uma massa pontual 2D descrita por posição horizontal `x`, altitude `h`, velocidade `V`, ângulo de trajetória `γ` e massa de combustível `mf`:
 
-\[
+$$
 \dot x=V\cos\gamma,\qquad \dot h=V\sin\gamma,
-\]
+$$
 
-\[
+$$
 \dot V=\frac{T-D}{m}-g\sin\gamma,
 \qquad
 \dot\gamma=\frac{L-mg\cos\gamma}{mV},
 \qquad
 \dot m_f=-\dot m_{comb}.
-\]
+$$
 
 O denominador `V` de `γ̇` é limitado inferiormente a `10⁻⁶ m/s`. A velocidade não fica negativa e o ângulo é limitado a `[-π/2, π/2]`. Forças, ambiente, motor, massa e CG são recalculados no estado corrente.
 
@@ -184,14 +184,14 @@ O denominador `V` de `γ̇` é limitado inferiormente a `10⁻⁶ m/s`. A veloci
 
 Para `y'=f(y)`, Runge–Kutta de quarta ordem calcula:
 
-\[
+$$
 k_1=f(y_n),\quad k_2=f(y_n+\tfrac12\Delta t k_1),\quad
 k_3=f(y_n+\tfrac12\Delta t k_2),\quad k_4=f(y_n+\Delta t k_3),
-\]
+$$
 
-\[
+$$
 y_{n+1}=y_n+\frac{\Delta t}{6}(k_1+2k_2+2k_3+k_4).
-\]
+$$
 
 O último passo é encurtado para fechar exatamente a duração. Os testes comparam passos de 0.5 s e 0.25 s e limitam a diferença de distância final a 0.1 m no caso de referência.
 
@@ -199,15 +199,15 @@ O último passo é encurtado para fechar exatamente a duração. Os testes compa
 
 A autonomia estimada usa o combustível inicial e a vazão calculada nas condições iniciais:
 
-\[
+$$
 E=\frac{m_{f,0}}{\dot m_{comb,0}}.
-\]
+$$
 
 O alcance usa TAS constante, `R=VTAS E`. Com reserva fracionária `r`:
 
-\[
+$$
 R_{reserva}=R(1-r).
-\]
+$$
 
 Essas estimativas não são a distância da trajetória temporal: elas supõem velocidade e consumo iguais aos valores iniciais.
 
@@ -215,9 +215,9 @@ Essas estimativas não são a distância da trajetória temporal: elas supõem v
 
 A razão inicial de subida usa excesso de potência:
 
-\[
+$$
 ROC\approx\frac{V(T-D)}{W}.
-\]
+$$
 
 O tempo para atingir a altitude alvo é interpolado da trajetória RK4. O teto de serviço é obtido por busca binária na altitude em que `ROC` cai ao critério configurado, 0.5 m/s no exemplo. A busca usa o modelo de atmosfera e motor dependentes de altitude até 30 km. O teto é uma estimativa de desempenho e pode ser diferente da altitude alcançada na simulação curta.
 
@@ -225,11 +225,11 @@ O tempo para atingir a altitude alvo é interpolado da trajetória RK4. O teto d
 
 Para velocidade `V`, gravidade `g` e inclinação de asa `φ`:
 
-\[
+$$
 n=\frac{1}{\cos\phi},\qquad
 \omega=\frac{g\tan\phi}{V},\qquad
 r=\frac{V^2}{g\tan\phi}.
-\]
+$$
 
 Também é calculado o `CL` necessário para sustentar o fator de carga; se superar `CLmax`, a curva é marcada como propensa a estol. As fórmulas assumem curva nivelada e velocidade constante.
 

@@ -124,7 +124,7 @@ onde `ρ` é densidade e `a` é velocidade do som. O estado atmosférico é reca
 
 ### 3. Sustentação, estol e arrasto
 
-O coeficiente de sustentação varia linearmente com ângulo de ataque `α`:
+O coeficiente de sustentação varia linearmente com ângulo de ataque $\alpha$:
 
 $$
 C_L^{raw}=C_{L0}+C_{L\alpha}\alpha,
